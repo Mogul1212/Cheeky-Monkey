@@ -1,6 +1,6 @@
 """Render the 4 pieces assembled (in-use orientation) and exploded."""
 import trimesh, numpy as np, matplotlib, sys
-from hose_anchor import P, hose_r
+from hose_anchor import P, hose_r, ht_joint_z
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
@@ -25,7 +25,7 @@ def place(explode=0.0):
     hb.apply_transform(R(np.pi,[0,1,0]))
     hb.apply_translation([0,0, bt.bounds[1][2] + floor_local + explode])
     # hose top: joint face (local z=skirt height) on hose-bottom joint face (local z=0 -> top)
-    ht.apply_translation([0,0, bt.bounds[1][2] + floor_local - P["ht_skirt_h"] + explode*2.2])
+    ht.apply_translation([0,0, bt.bounds[1][2] + floor_local - ht_joint_z(P) + explode*2.2])
     return [(bb,"#8d99ae","Blanket bottom"),(bt,"#4f6d7a","Blanket top"),
             (hb,"#e07a5f","Hose bottom"),(ht,"#f2cc8f","Hose top")]
 

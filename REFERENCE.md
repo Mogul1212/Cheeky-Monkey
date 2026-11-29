@@ -1,7 +1,7 @@
 # Reference names for every piece and feature
 
 Use these codes when asking for changes, for example "make HB-1b 2 mm thick" or "move HT-M1 and HT-M2 outward 1 mm".
-The drawings are in `previews/labels_*.png`. Sizes are in mm and describe the current version (v3).
+The drawings are in `previews/labels_*.png`. Sizes are in mm and describe the current version (v4).
 
 ## Directions (always as the clip is USED, blanket at the bottom)
 
@@ -23,7 +23,7 @@ The current pieces are symmetric, so left and right, and front and back, are the
 | **BB** | Blanket Piece Bottom, goes under the blanket | 51 × 14.5 × 5.6 |
 | **BT** | Blanket Piece Top, goes on top of the blanket | 51 × 14.5 × 8 |
 | **HB** | Hose Piece Bottom: tray plus the lower half of the hose hole | 55 × 19.5 × 24 |
-| **HT** | Hose Piece Top: the upper half of the hose hole | 59.5 × 24.5 × 17.5 |
+| **HT** | Hose Piece Top: the upper half of the hose hole | 59.5 × 24.5 × 18.5 |
 | **H** | The hose hole, formed by HB and HT together | 22 diameter (21 mm hose + 1 mm clearance) |
 
 ## BB: Blanket Piece Bottom (`previews/labels_BB_blanket_bottom.png`)
@@ -69,8 +69,8 @@ The current pieces are symmetric, so left and right, and front and back, are the
 |---|---|---|---|
 | HT-1 | Arch | upper half of H, 2.5 wall | `hose_wall` |
 | HT-2 / HT-3 | Left / right wing | | `ht_wing_top` |
-| HT-4a / HT-4b | Front / back lips | hang down over the edges of HB's wings | `ht_skirt_h`, `ht_skirt_t` |
-| HT-4c / HT-4d | Left / right end lips | | |
+| HT-4a / HT-4b | Front / back lips | hang 4 over the edges of HB's wings | `ht_skirt_h`, `ht_skirt_t` |
+| HT-4c / HT-4d | Left / right end lips | hang 5, the full height of HB-3/HB-4; 0.75 gap to the wing ends | `ht_end_lip_h` (follows `hb_wing_thk`) |
 | HT-5 | Joint face | underside of the wings, meets HB-5 | |
 | HT-M1 / HT-M2 | Left / right magnets | 0.6 above HT-5, pair with HB-M1 / HB-M2 | `ht_wing_mag_off` |
 

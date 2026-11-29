@@ -3,7 +3,10 @@
 Rebuilt from the original Tinkercad STLs (in `original/`). All sizes are in millimetres.
 
 ## Versions
-- **v3 (current, in `out/`)**: every magnet now sits 0.6 mm from the face it attracts through,
+- **v4 (current, in `out/`)**: the end lips on the hose top (HT-4c/4d) and their rounded corners now
+  hang the full 5 mm height of the hose bottom wings (HB-3/HB-4), so they cover the wing ends completely.
+  The front and back lips (HT-4a/4b) still hang 4 mm.
+- **v3 (`versions/v3_magnets_0.6mm/`)**: every magnet sits 0.6 mm from the face it attracts through,
   instead of 0.9 to 1.3 mm, for a stronger hold. The blanket bottom now has a right way up: its magnets
   sit close to the face that goes against the fabric. The STL export also seals the small seams at
   rounded corners.

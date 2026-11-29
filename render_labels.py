@@ -13,7 +13,7 @@ from matplotlib.patches import Polygon, Circle, Patch
 from shapely.geometry import Polygon as SPoly
 from shapely.ops import unary_union
 from render_assembly import place, draw
-from hose_anchor import P, hose_r, hose_r_out
+from hose_anchor import P, hose_r, hose_r_out, ht_joint_z
 
 parts = {lbl: (m, c) for m, c, lbl in place(0)}
 r, ro = hose_r(P), hose_r_out(P)
@@ -25,7 +25,7 @@ Z = dict(bb0=bb.bounds[0][2], bb1=bb.bounds[1][2], bt0=bt.bounds[0][2], bt1=bt.b
 Z["joint"] = Z["bt1"] + tray_z + P["hb_tray_floor_gap"]
 Z.update(wing0=Z["joint"] - P["hb_wing_thk"], tray_under=Z["joint"] - tray_z, rim=hb.bounds[0][2],
          ht_wing_top=Z["joint"] + P["ht_wing_top"] - P["ht_skirt_h"],
-         skirt0=Z["joint"] - P["ht_skirt_h"], arch_top=Z["joint"] + ro)
+         skirt0=Z["joint"] - ht_joint_z(P), arch_top=Z["joint"] + ro)
 
 BOX = dict(boxstyle="round,pad=0.3", fc="white", ec="0.4", lw=0.7)
 

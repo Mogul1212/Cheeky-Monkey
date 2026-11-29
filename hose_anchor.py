@@ -49,7 +49,8 @@ P = dict(
     # local z=ht_skirt_h is the face that meets the hose bottom piece
     ht_len=59.5,
     ht_wid=24.5,
-    ht_skirt_h=4.0,      # lip that wraps over the bottom piece wings
+    ht_skirt_h=4.0,      # front/back lips (HT-4a/4b): how far they hang over the HB wings
+    ht_end_lip_h=None,   # left/right end lips (HT-4c/4d); None = full HB wing height (hb_wing_thk)
     ht_skirt_t=1.5,
     ht_wing_top=9.5,
     ht_wing_mag_off=19.25,
@@ -57,6 +58,8 @@ P = dict(
 )
 
 def hose_r(p):     return (p["hose_d"] + p["hose_clear"]) / 2
+def ht_end_lip(p):  return p["hb_wing_thk"] if p["ht_end_lip_h"] is None else p["ht_end_lip_h"]
+def ht_joint_z(p):  return max(p["ht_skirt_h"], ht_end_lip(p))   # HT-5 height in the HT file
 def hose_r_out(p): return hose_r(p) + p["hose_wall"]
 
 def box(x, y, z, cx=0, cy=0, z0=0):
@@ -143,15 +146,21 @@ def hose_bottom(p=P):
 # ---------------- hose piece top ----------------
 def hose_top(p=P):
     L, W = p["ht_len"], p["ht_wid"]
-    cr, sh, st = p["ht_corner_r"], p["ht_skirt_h"], p["ht_skirt_t"]
+    cr, st = p["ht_corner_r"], p["ht_skirt_t"]
+    sh = ht_joint_z(p)                      # joint face HT-5 sits this high (lips hang below it)
     r, ro = hose_r(p), hose_r_out(p)
 
-    plate = rbox(W, L, p["ht_wing_top"] - sh, cr, z0=sh).faces(">Z").edges().fillet(1.0)
+    plate = rbox(W, L, p["ht_wing_top"] - p["ht_skirt_h"], cr, z0=sh).faces(">Z").edges().fillet(1.0)
     arch = xcyl(ro, W, cz=sh).intersect(box(W, 2 * ro, ro, z0=sh))
     body = plate.union(arch)
     # lip around each wing that wraps over the bottom piece (open toward the hose)
     skirt = rbox(W, L, sh, cr).cut(rbox(W - 2 * st, L - 2 * st, sh, max(cr - st, 0.5)))
     skirt = skirt.cut(box(W + 2, 2 * (r + 0.9), sh))
+    # front/back lips (HT-4a/4b) only hang ht_skirt_h; the end lips (HT-4c/4d) and their
+    # rounded corners hang the full end-lip height so they cover the HB wing ends completely
+    short = sh - p["ht_skirt_h"]
+    if short > 0:
+        skirt = skirt.cut(box(W + 2, L - 2 * cr, short))
     body = body.union(skirt)
     body = body.cut(xcyl(r, W + 2, cz=sh))          # upper half of the hose hole
     body = body.cut(box(W + 2, 2 * r, sh))          # keep the area under the hole open

@@ -16,6 +16,7 @@ Rebuilt from the original Tinkercad STLs (in `original/`). All sizes are in mill
 
 Main settings: `hose_d` (hose size), `hose_clear` (extra room), `hose_wall` (wall thickness).
 
+- `REFERENCE.md`: names and codes for every piece and feature (BB, BT, HB, HT, H). Use them when asking for changes.
 - `hose_anchor.py`: the model. Change a number in `P = dict(...)`, then run it again.
 - `out/`: printable STL and STEP files for the four pieces.
 - `previews/`: renders (`render_assembly.py`, `render_section.py`).

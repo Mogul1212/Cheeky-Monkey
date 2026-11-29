@@ -3,7 +3,11 @@
 Rebuilt from the original Tinkercad STLs (in `original/`). All sizes are in millimetres.
 
 ## Versions
-- **v2 (current, in `out/`)**: the hose hole is a true 22 mm cylinder (for a 21 mm hose,
+- **v3 (current, in `out/`)**: every magnet now sits 0.6 mm from the face it attracts through,
+  instead of 0.9 to 1.3 mm, for a stronger hold. The blanket bottom now has a right way up: its magnets
+  sit close to the face that goes against the fabric. The STL export also seals the small seams at
+  rounded corners.
+- **v2 (`versions/v2_round_hose_hole/`)**: the hose hole is a true 22 mm cylinder (for a 21 mm hose,
   plus 1 mm of clearance), split exactly half-and-half between the hose top and hose bottom
   pieces, with a uniform 2.5 mm wall and chamfered entry edges. The magnet pockets are now
   round, for 12 x 3 mm disc magnets. The wing magnets moved 0.25 mm outward to keep

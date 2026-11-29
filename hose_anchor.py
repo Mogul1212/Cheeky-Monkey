@@ -22,6 +22,7 @@ P = dict(
     # --- magnets (pocket size, sealed inside the part) ---
     mag_d=12.5,          # round pocket diameter (12 mm disc magnet + clearance)
     mag_t=3.0,           # one magnet thickness
+    mag_skin=0.6,        # plastic between every magnet and the face it attracts through
 
     # --- blanket pieces ---
     bl_len=51.0,
@@ -30,8 +31,6 @@ P = dict(
     bl_bot_thk=5.6,
     bl_mag_inset=2.5,    # end of piece -> start of end pocket
     bl_top_end_mag_stack=2,  # magnets stacked in blanket-top end pockets
-    bl_skin=1.0,         # plastic between magnet and face (blanket top)
-    bl_bot_skin=1.3,     # plastic between magnet and face (blanket bottom)
     bl_fillet=0.8,
 
     # --- hose piece bottom (tray + lower half of hose hole) ---
@@ -44,8 +43,6 @@ P = dict(
     hb_tray_depth=6.5,   # depth of the tray cavity
     hb_tray_wall=1.5,
     hb_wing_mag_off=19.25,   # centre of wing magnet from piece centre
-    hb_wing_mag_z=0.9,
-    hb_mid_mag_skin=1.3,     # plastic between middle magnet and tray floor
     hb_corner_r=3.0,
 
     # --- hose piece top (upper half of hose hole) ---
@@ -56,7 +53,6 @@ P = dict(
     ht_skirt_t=1.5,
     ht_wing_top=9.5,
     ht_wing_mag_off=19.25,
-    ht_wing_mag_z=4.87,
     ht_corner_r=3.0,
 )
 
@@ -103,7 +99,7 @@ def flare_hole_ends(body, r, length, p, cz=0):
 def blanket_top(p=P):
     L, W, T = p["bl_len"], p["bl_wid"], p["bl_top_thk"]
     body = cq.Workplane("XY").box(T, L, W, centered=(False, True, False)).edges().fillet(p["bl_fillet"])
-    s, m = p["bl_skin"], p["mag_d"]
+    s, m = p["mag_skin"], p["mag_d"]
     end_c = L / 2 - p["bl_mag_inset"] - m / 2
     for cy in (-end_c, end_c):
         body = body.cut(mag_side(p, s, cy, W / 2, n=p["bl_top_end_mag_stack"]))
@@ -114,7 +110,7 @@ def blanket_top(p=P):
 def blanket_bottom(p=P):
     L, W, T = p["bl_len"], p["bl_wid"], p["bl_bot_thk"]
     body = cq.Workplane("XY").box(T, L, W, centered=(False, True, False)).edges().fillet(p["bl_fillet"])
-    s, m = p["bl_bot_skin"], p["mag_d"]
+    s, m = p["mag_skin"], p["mag_d"]
     end_c = L / 2 - p["bl_mag_inset"] - m / 2
     for cy in (-end_c, end_c):
         body = body.cut(mag_side(p, s, cy, W / 2))
@@ -140,8 +136,8 @@ def hose_bottom(p=P):
     body = flare_hole_ends(body, r, W, p)
 
     for cy in (-p["hb_wing_mag_off"], p["hb_wing_mag_off"]):
-        body = body.cut(mag(p, cy=cy, z0=p["hb_wing_mag_z"]))
-    body = body.cut(mag(p, z0=floor_z - p["hb_mid_mag_skin"] - p["mag_t"]))
+        body = body.cut(mag(p, cy=cy, z0=p["mag_skin"]))
+    body = body.cut(mag(p, z0=floor_z - p["mag_skin"] - p["mag_t"]))
     return body
 
 # ---------------- hose piece top ----------------
@@ -162,8 +158,18 @@ def hose_top(p=P):
     body = flare_hole_ends(body, r, W, p, cz=sh)
 
     for cy in (-p["ht_wing_mag_off"], p["ht_wing_mag_off"]):
-        body = body.cut(mag(p, cy=cy, z0=p["ht_wing_mag_z"]))
+        body = body.cut(mag(p, cy=cy, z0=sh + p["mag_skin"]))
     return body
+
+def clean_stl(path):
+    """join the tiny seams the exporter leaves at rounded corners, so slicers see a sealed part"""
+    import trimesh
+    m = trimesh.load(path)
+    m.merge_vertices(digits_vertex=3)
+    m.update_faces(m.nondegenerate_faces())
+    m.remove_unreferenced_vertices()
+    m.export(path)
+    return m.is_watertight
 
 PARTS = {
     "Blanket_Piece_Top": blanket_top,
@@ -177,5 +183,6 @@ if __name__ == "__main__":
     for name, fn in PARTS.items():
         s = fn()
         cq.exporters.export(s, f"out/{name}.stl", tolerance=0.02, angularTolerance=0.1)
+        clean_stl(f"out/{name}.stl")
         cq.exporters.export(s, f"out/{name}.step")
         print("wrote", name, "valid:", s.val().isValid())

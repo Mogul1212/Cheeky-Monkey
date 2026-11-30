@@ -24,7 +24,7 @@ P = dict(
     # Pieces printed ON THEIR SIDE need square pockets: the magnet drops in edge-first, and the
     # straight walls keep the slot open until it is full height. Round pockets only work when
     # the magnet lies flat while printing.
-    square_pockets=dict(BB=True, BT=True, HB=True, HT=False),
+    square_pockets=dict(BB=True, BT=True, HB=True, HT=True),
     mag_t=3.0,           # one magnet thickness
     mag_skin=0.6,        # plastic between every magnet and the face it attracts through
 

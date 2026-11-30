@@ -3,9 +3,11 @@
 Rebuilt from the original Tinkercad STLs (in `original/`). All sizes are in millimetres.
 
 ## Versions
-- **v6 (current, in `out/`)**: square 12.5 x 12.5 magnet pockets in BB, BT and HB, which are printed on
+- **v7 (current, in `out/`)**: every magnet pocket is square (12.5 x 12.5 x 3, with 0.6 mm covers), in
+  all four pieces, including HT.
+- **v6 (`versions/v6_square_pockets_side_print/`)**: square 12.5 x 12.5 magnet pockets in BB, BT and HB, which are printed on
   their side. The magnet drops in edge-first, and the straight walls keep the slot open until it is full.
-  HT, printed flat on its lips, keeps round pockets. This is set by `square_pockets`.
+  HT, printed flat on its lips, kept round pockets.
 - **v5 (`versions/v5_full_tray_end_walls/`)**: the tray end walls on the hose bottom (HB-1d/1e) and their rounded
   corners now come down the full 8 mm height of the blanket top (BT), so they cover its ends completely.
   The front and back tray walls (HB-1b/1c) still cover 6.5 mm.

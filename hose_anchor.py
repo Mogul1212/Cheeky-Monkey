@@ -20,7 +20,11 @@ P = dict(
     hose_edge=0.8,       # chamfer on the hole edges where the hose enters/leaves
 
     # --- magnets (pocket size, sealed inside the part) ---
-    mag_d=12.5,          # round pocket diameter (12 mm disc magnet + clearance)
+    mag_d=12.5,          # pocket size: round diameter, or side of a square pocket (12 mm disc + clearance)
+    # Pieces printed ON THEIR SIDE need square pockets: the magnet drops in edge-first, and the
+    # straight walls keep the slot open until it is full height. Round pockets only work when
+    # the magnet lies flat while printing.
+    square_pockets=dict(BB=True, BT=True, HB=True, HT=False),
     mag_t=3.0,           # one magnet thickness
     mag_skin=0.6,        # plastic between every magnet and the face it attracts through
 
@@ -75,15 +79,17 @@ def xcyl(r, length, cz=0):
     """cylinder along X (the hose direction), centred, axis at height cz"""
     return cq.Workplane("YZ").circle(r).extrude(length / 2, both=True).translate((0, 0, cz))
 
-def mag(p, cx=0, cy=0, z0=0, n=1):
-    """round magnet pocket, flat side horizontal"""
-    return (cq.Workplane("XY").circle(p["mag_d"] / 2).extrude(p["mag_t"] * n)
-            .translate((cx, cy, z0)))
+def _outline(wp, p, square):
+    d = p["mag_d"]
+    return wp.rect(d, d) if square else wp.circle(d / 2)
 
-def mag_side(p, x0, cy, cz, n=1):
-    """round magnet pocket with flat side facing X (used in the blanket pieces)"""
-    return (cq.Workplane("YZ").circle(p["mag_d"] / 2).extrude(p["mag_t"] * n)
-            .translate((x0, cy, cz)))
+def mag(p, cx=0, cy=0, z0=0, n=1, square=False):
+    """magnet pocket, flat side facing Z"""
+    return _outline(cq.Workplane("XY"), p, square).extrude(p["mag_t"] * n).translate((cx, cy, z0))
+
+def mag_side(p, x0, cy, cz, n=1, square=False):
+    """magnet pocket with flat side facing X (used in the blanket pieces)"""
+    return _outline(cq.Workplane("YZ"), p, square).extrude(p["mag_t"] * n).translate((x0, cy, cz))
 
 def flare_hole_ends(body, r, length, p, cz=0):
     """small 45-degree chamfer where the hose enters/leaves, so the edge is not sharp"""
@@ -101,28 +107,31 @@ def flare_hole_ends(body, r, length, p, cz=0):
 # ---------------- blanket pieces ----------------
 # local frame: X = thickness (x=0 = side facing the fabric), Y = length (centred), Z = width
 def blanket_top(p=P):
+    sq = p["square_pockets"]["BT"]
     L, W, T = p["bl_len"], p["bl_wid"], p["bl_top_thk"]
     body = cq.Workplane("XY").box(T, L, W, centered=(False, True, False)).edges().fillet(p["bl_fillet"])
     s, m = p["mag_skin"], p["mag_d"]
     end_c = L / 2 - p["bl_mag_inset"] - m / 2
     for cy in (-end_c, end_c):
-        body = body.cut(mag_side(p, s, cy, W / 2, n=p["bl_top_end_mag_stack"]))
+        body = body.cut(mag_side(p, s, cy, W / 2, n=p["bl_top_end_mag_stack"], square=sq))
     # middle pocket sits next to the outer face (x = T), under the hose tray magnet
-    body = body.cut(mag_side(p, T - s - p["mag_t"], 0, W / 2))
+    body = body.cut(mag_side(p, T - s - p["mag_t"], 0, W / 2, square=sq))
     return body
 
 def blanket_bottom(p=P):
+    sq = p["square_pockets"]["BB"]
     L, W, T = p["bl_len"], p["bl_wid"], p["bl_bot_thk"]
     body = cq.Workplane("XY").box(T, L, W, centered=(False, True, False)).edges().fillet(p["bl_fillet"])
     s, m = p["mag_skin"], p["mag_d"]
     end_c = L / 2 - p["bl_mag_inset"] - m / 2
     for cy in (-end_c, end_c):
-        body = body.cut(mag_side(p, s, cy, W / 2))
+        body = body.cut(mag_side(p, s, cy, W / 2, square=sq))
     return body
 
 # ---------------- hose piece bottom ----------------
 # local frame: X = hose direction, Y = along piece, z=0 = joint face (printed on the bed)
 def hose_bottom(p=P):
+    sq = p["square_pockets"]["HB"]
     L, W, cr = p["hb_len"], p["hb_wid"], p["hb_corner_r"]
     r, ro = hose_r(p), hose_r_out(p)
     tray_z = max(p["hb_tray_z"], r + 1.0)          # keep >=1 mm under the hose
@@ -146,12 +155,13 @@ def hose_bottom(p=P):
     body = flare_hole_ends(body, r, W, p)
 
     for cy in (-p["hb_wing_mag_off"], p["hb_wing_mag_off"]):
-        body = body.cut(mag(p, cy=cy, z0=p["mag_skin"]))
-    body = body.cut(mag(p, z0=floor_z - p["mag_skin"] - p["mag_t"]))
+        body = body.cut(mag(p, cy=cy, z0=p["mag_skin"], square=sq))
+    body = body.cut(mag(p, z0=floor_z - p["mag_skin"] - p["mag_t"], square=sq))
     return body
 
 # ---------------- hose piece top ----------------
 def hose_top(p=P):
+    sq = p["square_pockets"]["HT"]
     L, W = p["ht_len"], p["ht_wid"]
     cr, st = p["ht_corner_r"], p["ht_skirt_t"]
     sh = ht_joint_z(p)                      # joint face HT-5 sits this high (lips hang below it)
@@ -174,7 +184,7 @@ def hose_top(p=P):
     body = flare_hole_ends(body, r, W, p, cz=sh)
 
     for cy in (-p["ht_wing_mag_off"], p["ht_wing_mag_off"]):
-        body = body.cut(mag(p, cy=cy, z0=sh + p["mag_skin"]))
+        body = body.cut(mag(p, cy=cy, z0=sh + p["mag_skin"], square=sq))
     return body
 
 def clean_stl(path):

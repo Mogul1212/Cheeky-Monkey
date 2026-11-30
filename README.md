@@ -3,7 +3,10 @@
 Rebuilt from the original Tinkercad STLs (in `original/`). All sizes are in millimetres.
 
 ## Versions
-- **v5 (current, in `out/`)**: the tray end walls on the hose bottom (HB-1d/1e) and their rounded
+- **v6 (current, in `out/`)**: square 12.5 x 12.5 magnet pockets in BB, BT and HB, which are printed on
+  their side. The magnet drops in edge-first, and the straight walls keep the slot open until it is full.
+  HT, printed flat on its lips, keeps round pockets. This is set by `square_pockets`.
+- **v5 (`versions/v5_full_tray_end_walls/`)**: the tray end walls on the hose bottom (HB-1d/1e) and their rounded
   corners now come down the full 8 mm height of the blanket top (BT), so they cover its ends completely.
   The front and back tray walls (HB-1b/1c) still cover 6.5 mm.
 - **v4 (`versions/v4_full_end_lips/`)**: the end lips on the hose top (HT-4c/4d) and their rounded corners now
@@ -34,3 +37,10 @@ python3 hose_anchor.py && python3 render_assembly.py && python3 render_section.p
 
 The magnet pockets are sealed inside the parts. Pause the print at the layer
 just above each pocket, drop in the magnets, then resume the print.
+
+Printing on the side (BB and BT on BB-5/BT-5 or BB-6/BT-6, HB with the hose hole pointing up):
+- BB / BT: the pockets run from 1.0 to 13.5 mm high. Pause when the print reaches 13.5 mm.
+- HB: the pockets run from 3.5 to 16.0 mm high. Pause when the print reaches 16.0 mm.
+- HT (printed flat on its lips): the pockets run from 5.6 to 8.6 mm high. Pause at 8.6 mm.
+On its side, the 0.6 mm cover over each magnet is a vertical wall. Check in the slicer preview that it
+prints as a solid line with no gaps; Arachne wall generation (PrusaSlicer, OrcaSlicer, Cura) handles this.

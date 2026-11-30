@@ -40,7 +40,8 @@ P = dict(
     hb_wing_thk=5.0,
     hb_tray_z=12.0,      # underside of tray (raised automatically if the hose needs room)
     hb_tray_floor_gap=5.5,   # tray underside -> tray floor
-    hb_tray_depth=6.5,   # depth of the tray cavity
+    hb_tray_depth=6.5,   # depth of the front/back tray walls (HB-1b/1c)
+    hb_end_wall_depth=None,  # depth of the tray end walls (HB-1d/1e); None = full BT height (bl_top_thk)
     hb_tray_wall=1.5,
     hb_wing_mag_off=19.25,   # centre of wing magnet from piece centre
     hb_corner_r=3.0,
@@ -127,10 +128,16 @@ def hose_bottom(p=P):
     tray_z = max(p["hb_tray_z"], r + 1.0)          # keep >=1 mm under the hose
     floor_z = tray_z + p["hb_tray_floor_gap"]
     top_z = floor_z + p["hb_tray_depth"]
+    end_d = p["bl_top_thk"] if p["hb_end_wall_depth"] is None else p["hb_end_wall_depth"]
+    end_z = floor_z + max(end_d, p["hb_tray_depth"])
 
     wings = rbox(W, L, p["hb_wing_thk"], cr).faces(">Z or <Z").edges().fillet(0.6)
     neck = xcyl(ro, W).intersect(box(W, 2 * ro, tray_z + 1))
-    tray = rbox(W, L, top_z - tray_z, cr, z0=tray_z).faces("<Z").edges().fillet(1.4)
+    tray = rbox(W, L, end_z - tray_z, cr, z0=tray_z).faces("<Z").edges().fillet(1.4)
+    # front/back walls (HB-1b/1c) stop at hb_tray_depth; the end walls (HB-1d/1e) and their
+    # rounded corners carry on to end_z so they cover the ends of the blanket top completely
+    if end_z > top_z:
+        tray = tray.cut(box(W + 2, L - 2 * cr, end_z - top_z, z0=top_z))
     body = wings.union(neck).union(tray)
 
     w = p["hb_tray_wall"]

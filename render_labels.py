@@ -171,7 +171,7 @@ sheet("labels_HB_hose_bottom.png", "HB  -  Hose Piece Bottom  (tray + lower half
        ("HB-M2", "Right wing magnet", (hm, Z["joint"]-2.1), "R"),
        ("HB-7", "Right gap", (20, gap_z), "R"),
        ("HB-1e", "Right tray end wall", (H2-w/2, Z["rim"]+3), "R"),
-       ("HB-1f", "Tray rim", (H2-w/2, Z["rim"]), "R"),
+       ("HB-1f", "Tray rim (bottom edge of every tray wall)", (H2-w/2, Z["rim"]), "R"),
        ("HB-M3", "Middle magnet", (-3, Z["bt1"]+2.1), "B"),
        ("HB-1a", "Tray floor (touches BT-2)", (8, Z["bt1"]), "B")],
       "Hose bottom",

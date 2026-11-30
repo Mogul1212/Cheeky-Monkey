@@ -1,7 +1,7 @@
 # Reference names for every piece and feature
 
 Use these codes when asking for changes, for example "make HB-1b 2 mm thick" or "move HT-M1 and HT-M2 outward 1 mm".
-The drawings are in `previews/labels_*.png`. Sizes are in mm and describe the current version (v4).
+The drawings are in `previews/labels_*.png`. Sizes are in mm and describe the current version (v5).
 
 ## Directions (always as the clip is USED, blanket at the bottom)
 
@@ -22,7 +22,7 @@ The current pieces are symmetric, so left and right, and front and back, are the
 |---|---|---|
 | **BB** | Blanket Piece Bottom, goes under the blanket | 51 × 14.5 × 5.6 |
 | **BT** | Blanket Piece Top, goes on top of the blanket | 51 × 14.5 × 8 |
-| **HB** | Hose Piece Bottom: tray plus the lower half of the hose hole | 55 × 19.5 × 24 |
+| **HB** | Hose Piece Bottom: tray plus the lower half of the hose hole | 55 × 19.5 × 25.5 |
 | **HT** | Hose Piece Top: the upper half of the hose hole | 59.5 × 24.5 × 18.5 |
 | **H** | The hose hole, formed by HB and HT together | 22 diameter (21 mm hose + 1 mm clearance) |
 
@@ -53,9 +53,9 @@ The current pieces are symmetric, so left and right, and front and back, are the
 |---|---|---|---|
 | HB-1 | Tray | fits over BT; 16.5 × 52 inside, 6.5 deep | `hb_tray_depth` |
 | HB-1a | Tray floor | touches BT-2 | |
-| HB-1b / HB-1c | Front / back tray walls | 1.5 thick; these stop the clip sliding when the hose pulls | `hb_tray_wall` |
-| HB-1d / HB-1e | Left / right tray end walls | 1.5 thick | `hb_tray_wall` |
-| HB-1f | Tray rim | edge closest to the blanket | |
+| HB-1b / HB-1c | Front / back tray walls | 1.5 thick, 6.5 deep; these stop the clip sliding when the hose pulls | `hb_tray_wall`, `hb_tray_depth` |
+| HB-1d / HB-1e | Left / right tray end walls | 1.5 thick, 8 deep: the full height of BT, reaching the fabric; 0.5 gap to BT's ends | `hb_end_wall_depth` (follows `bl_top_thk`) |
+| HB-1f | Tray rim | the bottom edge of every tray wall (closest to the blanket) | |
 | HB-2 | Hose cradle | lower half of H, 2.5 wall | `hose_d`, `hose_clear`, `hose_wall` |
 | HB-3 / HB-4 | Left / right wing | 5 thick | `hb_wing_thk` |
 | HB-5 | Joint face | top of the wings, meets HT-5 | |

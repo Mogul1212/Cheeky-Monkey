@@ -3,7 +3,10 @@
 Rebuilt from the original Tinkercad STLs (in `original/`). All sizes are in millimetres.
 
 ## Versions
-- **v4 (current, in `out/`)**: the end lips on the hose top (HT-4c/4d) and their rounded corners now
+- **v5 (current, in `out/`)**: the tray end walls on the hose bottom (HB-1d/1e) and their rounded
+  corners now come down the full 8 mm height of the blanket top (BT), so they cover its ends completely.
+  The front and back tray walls (HB-1b/1c) still cover 6.5 mm.
+- **v4 (`versions/v4_full_end_lips/`)**: the end lips on the hose top (HT-4c/4d) and their rounded corners now
   hang the full 5 mm height of the hose bottom wings (HB-3/HB-4), so they cover the wing ends completely.
   The front and back lips (HT-4a/4b) still hang 4 mm.
 - **v3 (`versions/v3_magnets_0.6mm/`)**: every magnet sits 0.6 mm from the face it attracts through,

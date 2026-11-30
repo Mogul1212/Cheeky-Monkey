@@ -209,6 +209,22 @@ def clean_stl(path):
     m.export(path)
     return m.is_watertight
 
+def export_3mf(name):
+    """3MF copy of the cleaned STL (Bambu Studio / OrcaSlicer native format)"""
+    import trimesh
+    trimesh.load(f"out/{name}.stl").export(f"out/{name}.3mf")
+
+def export_all_3mf(names):
+    """one 3MF with every piece laid out side by side, ready to drop onto a plate"""
+    import trimesh
+    scene, x = trimesh.Scene(), 0.0
+    for n in names:
+        m = trimesh.load(f"out/{n}.stl")
+        m.apply_translation([x - m.bounds[0][0], -m.bounds[0][1] - m.extents[1] / 2, -m.bounds[0][2]])
+        scene.add_geometry(m, node_name=n, geom_name=n)
+        x += m.extents[0] + 10
+    scene.export("out/All_Pieces.3mf")
+
 PARTS = {
     "Blanket_Piece_Top": blanket_top,
     "Blanket_Piece_Bottom": blanket_bottom,
@@ -222,5 +238,8 @@ if __name__ == "__main__":
         s = fn()
         cq.exporters.export(s, f"out/{name}.stl", tolerance=0.02, angularTolerance=0.1)
         clean_stl(f"out/{name}.stl")
+        export_3mf(name)
         cq.exporters.export(s, f"out/{name}.step")
         print("wrote", name, "valid:", s.val().isValid())
+    export_all_3mf(list(PARTS))
+    print("wrote All_Pieces.3mf")

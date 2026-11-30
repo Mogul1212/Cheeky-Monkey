@@ -2,6 +2,17 @@
 
 Rebuilt from the original Tinkercad STLs (in `original/`). All sizes are in millimetres.
 
+## Downloading the print files from GitHub
+
+On GitHub, clicking an STL opens a 3D preview page. Saving that page, for example with right-click and
+"Save link as", gives you a web page named `.stl`, and Bambu Studio reports "file does not contain any
+geometry data". To get the real file:
+- **One file:** open it in `out/`, then click the **Download raw file** button (the down arrow, top right).
+- **Everything:** on the main project page, click the green **Code** button, then **Download ZIP**.
+
+`out/` contains each piece as STL, as 3MF (Bambu Studio's own format) and as STEP. `out/All_Pieces.3mf` has
+all four pieces in one file.
+
 ## Versions
 - **v8 (current, in `out/`)**: alignment dots (3 mm wide, 0.4 mm deep) recessed in the centre of
   BB-1 and BT-1, the faces that go against the blanket. The rule is: the dots face each other.

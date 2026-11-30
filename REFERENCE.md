@@ -1,7 +1,7 @@
 # Reference names for every piece and feature
 
 Use these codes when asking for changes, for example "make HB-1b 2 mm thick" or "move HT-M1 and HT-M2 outward 1 mm".
-The drawings are in `previews/labels_*.png`. Sizes are in mm and describe the current version (v5).
+The drawings are in `previews/labels_*.png`. Sizes are in mm and describe the current version (v8).
 
 ## Directions (always as the clip is USED, blanket at the bottom)
 
@@ -31,6 +31,7 @@ The current pieces are symmetric, so left and right, and front and back, are the
 | Code | Feature | Notes | Setting in `hose_anchor.py` |
 |---|---|---|---|
 | BB-1 | Fabric face (top) | magnets sit 0.6 below this face | `mag_skin` |
+| BB-D | Alignment dot | 3 wide, 0.4 deep, centre of BB-1. **Dots face each other**, with the blanket between | `dot_d`, `dot_depth` |
 | BB-2 | Underside | against you / the sheet | |
 | BB-3 / BB-4 | Left / right end | | `bl_len` |
 | BB-5 / BB-6 | Front / back side | | `bl_wid` |
@@ -41,6 +42,7 @@ The current pieces are symmetric, so left and right, and front and back, are the
 | Code | Feature | Notes | Setting |
 |---|---|---|---|
 | BT-1 | Fabric face (bottom) | end magnets sit 0.6 above it | `mag_skin` |
+| BT-D | Alignment dot | 3 wide, 0.4 deep, centre of BT-1. Faces BB-D | `dot_d`, `dot_depth` |
 | BT-2 | Top face | sits inside tray HB-1, against HB-1a | |
 | BT-3 / BT-4 | Left / right end | | `bl_len` |
 | BT-5 / BT-6 | Front / back side | | `bl_wid` |

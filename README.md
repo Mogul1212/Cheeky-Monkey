@@ -3,7 +3,9 @@
 Rebuilt from the original Tinkercad STLs (in `original/`). All sizes are in millimetres.
 
 ## Versions
-- **v7 (current, in `out/`)**: every magnet pocket is square (12.5 x 12.5 x 3, with 0.6 mm covers), in
+- **v8 (current, in `out/`)**: alignment dots (3 mm wide, 0.4 mm deep) recessed in the centre of
+  BB-1 and BT-1, the faces that go against the blanket. The rule is: the dots face each other.
+- **v7 (`versions/v7_all_square_pockets/`)**: every magnet pocket is square (12.5 x 12.5 x 3, with 0.6 mm covers), in
   all four pieces, including HT.
 - **v6 (`versions/v6_square_pockets_side_print/`)**: square 12.5 x 12.5 magnet pockets in BB, BT and HB, which are printed on
   their side. The magnet drops in edge-first, and the straight walls keep the slot open until it is full.

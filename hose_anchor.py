@@ -36,6 +36,8 @@ P = dict(
     bl_mag_inset=2.5,    # end of piece -> start of end pocket
     bl_top_end_mag_stack=2,  # magnets stacked in blanket-top end pockets
     bl_fillet=0.8,
+    dot_d=3.0,           # alignment dot recessed in the centre of BB-1 and BT-1 ("dots face each other")
+    dot_depth=0.4,
 
     # --- hose piece bottom (tray + lower half of hose hole) ---
     # local z=0 is the face that meets the hose top piece
@@ -116,7 +118,16 @@ def blanket_top(p=P):
         body = body.cut(mag_side(p, s, cy, W / 2, n=p["bl_top_end_mag_stack"], square=sq))
     # middle pocket sits next to the outer face (x = T), under the hose tray magnet
     body = body.cut(mag_side(p, T - s - p["mag_t"], 0, W / 2, square=sq))
+    body = fabric_dot(body, p, W)
     return body
+
+def fabric_dot(body, p, W):
+    """small recessed dot in the centre of the fabric face (x = 0)"""
+    if p["dot_d"] <= 0 or p["dot_depth"] <= 0:
+        return body
+    dot = (cq.Workplane("YZ").circle(p["dot_d"] / 2).extrude(p["dot_depth"] + 0.1)
+           .translate((-0.1, 0, W / 2)))
+    return body.cut(dot)
 
 def blanket_bottom(p=P):
     sq = p["square_pockets"]["BB"]
@@ -126,6 +137,7 @@ def blanket_bottom(p=P):
     end_c = L / 2 - p["bl_mag_inset"] - m / 2
     for cy in (-end_c, end_c):
         body = body.cut(mag_side(p, s, cy, W / 2, square=sq))
+    body = fabric_dot(body, p, W)
     return body
 
 # ---------------- hose piece bottom ----------------

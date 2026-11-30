@@ -58,8 +58,10 @@ def top_view(ax, nm, z_cuts=()):
                 ax.plot(-q[:, 1], q[:, 0], "k-", lw=0.7)
 
 def mag_dashed(ax, hs):
+    from matplotlib.patches import Rectangle
+    d = P["mag_d"]
     for h in hs:
-        ax.add_patch(Circle((h, 0), P["mag_d"]/2, fc="none", ec="k", ls="--", lw=1.0))
+        ax.add_patch(Rectangle((h - d/2, -d/2), d, d, fc="none", ec="k", ls="--", lw=1.0))
 
 def callouts(ax, specs, geo):
     """specs: (code, name, (h, v), side) with side in L/R/T/B. Labels are stacked in tidy
@@ -121,7 +123,7 @@ def sheet(fname, title, front_names, front_specs, top_name, top_specs, top_mags,
     a1.legend(handles=[Patch(fc="white", ec="k", hatch="////", label="magnet pocket")], loc="lower right", fontsize=9)
     top_view(a2, top_name, top_cuts); mag_dashed(a2, top_mags)
     g = geo_of(a2); fit(a2, callouts(a2, top_specs, g), g)
-    a2.set_title("Looking DOWN from above  (dashed circles = magnets inside)", fontsize=12, weight="bold", loc="left")
+    a2.set_title("Looking DOWN from above  (dashed squares = magnets inside)", fontsize=12, weight="bold", loc="left")
     a2.set_xlabel("◀ LEFT                         FRONT is the bottom edge, BACK is the top edge                         RIGHT ▶",
                   fontsize=10, color="0.35")
     fig.suptitle(title, fontsize=16, weight="bold")
@@ -132,7 +134,8 @@ L2 = P["bl_len"]/2; mc = L2 - P["bl_mag_inset"] - P["mag_d"]/2; bw = P["bl_wid"]
 zm = Z["bb1"] - P["mag_skin"] - P["mag_t"]/2
 sheet("labels_BB_blanket_bottom.png", "BB  -  Blanket Piece Bottom  (goes UNDER the blanket)",
       ["Blanket bottom"],
-      [("BB-1", "Fabric face (top)", (-2, Z["bb1"]), "T"),
+      [("BB-1", "Fabric face (top)", (-8, Z["bb1"]), "T"),
+       ("BB-D", "Alignment dot (faces BT-D)", (0, Z["bb1"] - 0.2), "T"),
        ("BB-2", "Underside (against you / sheet)", (2, Z["bb0"]), "B"),
        ("BB-3", "Left end", (-L2, 2), "L"), ("BB-M1", "Left magnet", (-mc, zm), "L"),
        ("BB-4", "Right end", (L2, 2), "R"), ("BB-M2", "Right magnet", (mc, zm), "R")],
@@ -145,7 +148,8 @@ sheet("labels_BB_blanket_bottom.png", "BB  -  Blanket Piece Bottom  (goes UNDER 
 sheet("labels_BT_blanket_top.png", "BT  -  Blanket Piece Top  (goes ON TOP of the blanket)",
       ["Blanket top"],
       [("BT-2", "Top face (sits inside tray HB-1)", (4, Z["bt1"]), "T"),
-       ("BT-1", "Fabric face (bottom)", (-4, Z["bt0"]), "B"),
+       ("BT-1", "Fabric face (bottom)", (-8, Z["bt0"]), "B"),
+       ("BT-D", "Alignment dot (faces BB-D)", (0, Z["bt0"] + 0.2), "B"),
        ("BT-3", "Left end", (-L2, Z["bt0"]+2), "L"), ("BT-M1", "Left magnets (2 stacked)", (-mc, Z["bt0"]+3.6), "L"),
        ("BT-M3", "Middle magnet", (-3, Z["bt1"]-2.1), "T"),
        ("BT-4", "Right end", (L2, Z["bt0"]+2), "R"), ("BT-M2", "Right magnets (2 stacked)", (mc, Z["bt0"]+3.6), "R")],

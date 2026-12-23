@@ -30,4 +30,4 @@ To start it automatically, choose **Open at Login** from its menu bar icon.
 - `Sources/MissionControl.swift`: detects Mission Control and finds its windows
 - `Sources/Matching.swift`: works out which program a window belongs to (tested by `Tests/main.swift`)
 - `Sources/Overlay.swift`: the look of the badges. Change sizes and colours in `drawBadge`.
-- `Sources/main.swift`: the menu bar icon and startup
+- `Sources/App.swift`: the menu bar icon and startup

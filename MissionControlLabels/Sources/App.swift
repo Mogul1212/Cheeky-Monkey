@@ -51,8 +51,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 }
 
-let app = NSApplication.shared
-let delegate = AppDelegate()
-app.delegate = delegate
-app.setActivationPolicy(.accessory)  // menu bar only, no Dock icon
-app.run()
+@main
+@MainActor
+enum Launcher {
+    private static let delegate = AppDelegate()  // NSApplication doesn't keep its delegate alive
+
+    static func main() {
+        let app = NSApplication.shared
+        app.delegate = delegate
+        app.setActivationPolicy(.accessory)  // menu bar only, no Dock icon
+        app.run()
+    }
+}
